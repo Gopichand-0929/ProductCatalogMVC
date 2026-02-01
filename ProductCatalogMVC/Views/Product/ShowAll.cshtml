@@ -1,0 +1,37 @@
+﻿@model List<ProductCatalogMVC.Models.Product>
+
+<h2>All Products</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price ($)</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.ProductName</td>
+                <td>@item.ProductPrice</td>
+                <td>
+                    <img src="@item.ImageUrl"
+                         alt="@item.ProductName"
+                         style="width:80px; height:80px; object-fit:contain;" />
+                </td>
+
+                <td>
+                    <a class="btn btn-primary"
+                       href="/Product/ShowById/@item.Id">
+                        Details
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
